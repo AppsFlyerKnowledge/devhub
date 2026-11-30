@@ -151,7 +151,7 @@ The testing procedure described is valid for apps available via Google Play Stor
 
 ## Overriding FCM's `onMessageReceived`
 
-Overriding FCM's `onMessageReceived` method and implementing your own logic<br />in it might cause uninstall push notifications to not be silent. This can impact the user experience. To prevent this, verify that the message contains `af-uinstall-tracking`. See the following example:
+Overriding FCM's `onMessageReceived` method and implementing your own logic<br />in it might cause uninstall push notifications to not be silent. This can impact the user experience. To prevent this, verify that the message contains `af-uinstall-tracking`. **Note**: `"uinstall"` is not a typo.<br /> **See the following example:**
 
 ``` java
 @Override
