@@ -10,6 +10,22 @@ metadata:
 next:
   description: ''
 ---
+## Version 7.1.0
+
+#### New Features
+
+- Added Manual Deferred Deep Linking, which lets the app decide when the SDK sends the Deferred Deep Linking request, using the `disableAutomaticDeferredDeepLink` and `performDeferredDeepLinking` APIs.
+- Added the `AdapterListener` and `AdapterReporter` APIs (`registerAdapterListener` and `unregisterAdapterListener`) for plugin integrations, used by the Adobe and Segment SDK adapters released with this version.
+
+#### Bug Fixes
+
+- Fixed a rare crash that could occur when the SDK reads deep link data from the launch intent.
+
+#### Changed Features
+
+- Updated the `setCustomerUserId` API so that passing an empty string clears the Customer User ID.
+- Improved the SDK to retry failed requests once the network connection recovers.
+
 ## Version 7.0.4
 
 #### Changed Features

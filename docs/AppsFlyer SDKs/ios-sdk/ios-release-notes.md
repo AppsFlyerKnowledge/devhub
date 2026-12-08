@@ -10,6 +10,13 @@ metadata:
 next:
   description: ''
 ---
+## Version 7.1.0
+
+#### New Features
+
+- Added Manual Deferred Deep Linking, which lets the app decide when the SDK sends the Deferred Deep Linking request, using the `disableAutomaticDeferredDeepLink` and `performDeferredDeepLinking` APIs.
+- Added the `AdapterListener` and `AdapterReporter` APIs (`registerAdapterListener` and `unregisterAdapterListener`) for plugin integrations, used by the Adobe and Segment SDK adapters released with this version.
+
 ## Version 7.0.4
 
 #### Changed Features
