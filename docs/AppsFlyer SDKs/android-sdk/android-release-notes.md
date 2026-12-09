@@ -25,6 +25,7 @@ next:
 
 - Updated the `setCustomerUserId` API so that passing an empty string clears the Customer User ID.
 - Improved the SDK to retry failed requests once the network connection recovers.
+- Starting with this version, the SDK is hosted on the AppsFlyer repository (`https://art.af-sdk.io/android/maven/`) and is no longer published to Maven Central. To upgrade, add the repository to your project. See [Import Android SDK 7](https://dev.appsflyer.com/hc/docs/install-android-sdk-7#install-using-gradle).
 
 ## Version 7.0.4
 

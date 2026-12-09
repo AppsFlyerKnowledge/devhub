@@ -24,33 +24,67 @@ Install the Android SDK using your preferred method: via Gradle (recommended), o
 
 **Recommended**
 
+> 📘 Starting with SDK v7.1.0, the AppsFlyer Android SDK is no longer published to Maven Central
+>
+> SDK v7.1.0 and above can be retrieved only from the AppsFlyer repository at `https://art.af-sdk.io/android/maven/`. Versions earlier than 7.1.0 remain available on Maven Central.
+
 **Step 1: Declare repositories**  
-In the Project `build.gradle` file, declare the `mavenCentral` repository:
+Add the AppsFlyer repository to the repositories your project resolves dependencies from. Use the option that matches your project setup.
+
+**Option A: `settings.gradle` (recommended)**  
+In your `settings.gradle` or `settings.gradle.kts` file, add the AppsFlyer repository to the `repositories` block inside `dependencyResolutionManagement`:
 
 ```groovy
-// ...
-repositories {
-   mavenCentral()
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+
+        // AppsFlyer SDK
+        maven { url = uri("https://art.af-sdk.io/android/maven/") }
+    }
 }
-// ...
+```
+
+**Option B: `buildscript` block**  
+If your project still declares repositories in the `buildscript` block (usually in the root `build.gradle`), add the AppsFlyer repository there:
+
+```groovy
+buildscript {
+    repositories {
+        google()
+        jcenter()
+
+        // AppsFlyer SDK
+        maven { url = uri('https://art.af-sdk.io/android/maven/') }
+    }
+    dependencies {
+        // ...
+    }
+}
 ```
 
 **Step 2: Add dependencies**  
-In the application `build.gradle` file, add the [latest Android SDK](https://mvnrepository.com/artifact/com.appsflyer/af-android-sdk) package:
+In the application `build.gradle` file, add the latest Android SDK package:
 
 ```groovy
 dependencies {
-    // Get the latest version from https://mvnrepository.com/artifact/com.appsflyer/af-android-sdk
     implementation 'com.appsflyer:af-android-sdk:<<HERE_LATEST_VERSION>>'
     // For example
-    // implementation 'com.appsflyer:af-android-sdk:7.0.0'
+    // implementation 'com.appsflyer:af-android-sdk:7.1.0'
 }
 ```
 
+For the latest version, see the [Android release notes](https://dev.appsflyer.com/hc/docs/android-release-notes).
+
 ### Manual install
 
+> 📘 Note
+>
+> The manual method downloads the SDK from Maven Central, which hosts SDK v7.0.x and earlier only. For SDK v7.1.0 and above, use the [Gradle method](#install-using-gradle).
+
 1. In **Android Studio**, switch the folder structure from **Android** to **Project**.
-2. [Download the latest Android SDK](https://mvnrepository.com/artifact/com.appsflyer/af-android-sdk) and paste it in your Android project, under **app > libs**.
+2. [Download the Android SDK](https://mvnrepository.com/artifact/com.appsflyer/af-android-sdk) and paste it in your Android project, under **app > libs**.
 3. Right-click the `aar` you pasted and select **Add As Library**. When prompted, click **Refactor**. If prompted to commit to git, click **OK**.
 
 

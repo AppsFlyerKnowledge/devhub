@@ -6,6 +6,14 @@ hidden: false
 
 -------------------------------------------
 
+### Gradle can't resolve `com.appsflyer:af-android-sdk` (SDK v7.1.0 and above)
+
+**Scenario**  
+Your Gradle sync or build fails with an error such as `Could not find com.appsflyer:af-android-sdk:7.1.0` (or a later version).
+
+**Possible reasons**  
+Starting with SDK v7.1.0, the SDK is no longer published to Maven Central. Make sure the AppsFlyer repository (`https://art.af-sdk.io/android/maven/`) is declared in the `dependencyResolutionManagement` block of your `settings.gradle` file, or in the `buildscript` block if your project still uses it. For details, see [Import Android SDK 7](https://dev.appsflyer.com/hc/docs/install-android-sdk-7#install-using-gradle).
+
 ### Install always attributed to organic
 
 **Scenario**  

@@ -611,6 +611,10 @@ implementation 'com.android.installreferrer:installreferrer:2.2'
 
 **What changed:** Samsung, Xiaomi, and Huawei store referrer support is no longer bundled in the main `af-android-sdk` artifact in SDK 7. If you distribute your app through any of these stores and need that referrer data, add the corresponding library as a separate Gradle dependency.
 
+> 📘 Note
+>
+> SDK v7.1.0 and above is hosted on the AppsFlyer repository (`https://art.af-sdk.io/android/maven/`) and is no longer published to Maven Central. Make sure the repository is declared in your project. See [Import Android SDK 7](https://dev.appsflyer.com/hc/docs/install-android-sdk-7#install-using-gradle).
+
 **Gradle — Bill of Materials (recommended)**
 
 Pin all AppsFlyer artifacts to one release via the BOM, then list only what you need without repeating versions:
