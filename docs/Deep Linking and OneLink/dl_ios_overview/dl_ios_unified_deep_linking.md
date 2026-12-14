@@ -327,10 +327,6 @@ AppsFlyerLib.shared().start()
 
 You can also turn off the automatic request without code, by adding the `disable_automatic_deferred_deeplink` key to [`AppsFlyerLibConfig.plist`](https://dev.appsflyer.com/hc/docs/integrate-ios-sdk-7#configuring-the-sdk-with-appsflyerlibconfigplist).
 
-> 📘 Calling after `start()`
->
-> You can also call `performDeferredDeepLinking()` after `start()`, `logEvent` or `logAdRevenue`, in the same process as the first launch. In that case, the DDL request is sent after the launch request.
-
 ### When the request is sent
 
 `performDeferredDeepLinking()` sends the DDL request only if all of the following are true. Otherwise the call does nothing and the SDK logs a warning that explains why.
