@@ -151,11 +151,18 @@ Please follow the next two steps. Once completed and the dependency is downloade
 ### Step 1
 The artifacts are hosted on AppsFlyer infrastructure.
 Add your dedicated repository on AppsFlyer Maven as a repository source in your `settings.gradle` or `settings.gradle.kts` file:
+
+> 📘 Note
+>
+> Starting with SDK v7.1.0, the AppsFlyer SDK itself is also hosted on the AppsFlyer repository and is no longer published to Maven Central. The snippets below include both repositories. See [Import Android SDK 7](https://dev.appsflyer.com/hc/docs/install-android-sdk-7#install-using-gradle).
+
 ```groovy
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         mavenCentral()
+        // AppsFlyer SDK (required for SDK v7.1.0 and above)
+        maven { url 'https://art.af-sdk.io/android/maven/' }
         maven {
            url 'https://art.af-sdk.io/security-sdk/maven'
            credentials(HttpHeaderCredentials) {
@@ -179,6 +186,8 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)    
     repositories {
         mavenCentral()
+        // AppsFlyer SDK (required for SDK v7.1.0 and above)
+        maven { url = uri("https://art.af-sdk.io/android/maven/") }
         maven {
           url = uri("https://art.af-sdk.io/security-sdk/maven")
           credentials(HttpHeaderCredentials::class) {

@@ -10,6 +10,23 @@ metadata:
 next:
   description: ''
 ---
+## Version 7.1.0
+
+#### New Features
+
+- Added Manual Deferred Deep Linking, which lets the app decide when the SDK sends the Deferred Deep Linking request, using the `disableAutomaticDeferredDeepLink` and `performDeferredDeepLinking` APIs.
+- Added the `AdapterListener` and `AdapterReporter` APIs (`registerAdapterListener` and `unregisterAdapterListener`) for plugin integrations, used by the Adobe and Segment SDK adapters released with this version.
+
+#### Bug Fixes
+
+- Fixed a rare crash that could occur when the SDK reads deep link data from the launch intent.
+
+#### Changed Features
+
+- Updated the `setCustomerUserId` API so that passing an empty string clears the Customer User ID.
+- Improved the SDK to retry failed requests once the network connection recovers.
+- Starting with this version, the SDK is hosted on the AppsFlyer repository (`https://art.af-sdk.io/android/maven/`) and is no longer published to Maven Central. To upgrade, add the repository to your project. See [Import Android SDK 7](https://dev.appsflyer.com/hc/docs/install-android-sdk-7#install-using-gradle).
+
 ## Version 7.0.4
 
 #### Changed Features
