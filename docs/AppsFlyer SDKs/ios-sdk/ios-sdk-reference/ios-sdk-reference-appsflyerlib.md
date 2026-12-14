@@ -642,6 +642,43 @@ Allow AppsFlyer to handle restoration from an \``NSUserActivity`. Use this metho
 **Returns**  
 `void`.
 
+### disableAutomaticDeferredDeepLink
+<span class="annotation-added">Added in v7.1.0</span>
+
+**Method signature**
+
+```objc
+- (void)disableAutomaticDeferredDeepLink;
+```
+```swift
+AppsFlyerLib.shared().disableAutomaticDeferredDeepLink()
+```
+
+**Description**  
+Stops the SDK from sending the Deferred Deep Linking (DDL) request automatically. Use it together with [`performDeferredDeepLinking`](#performdeferreddeeplinking) when the app must wait, for example for user consent, before the request is sent. Direct deep links are still delivered as usual.
+
+Call this method before `initWithDevKey:appleAppId:` (`initialize(devKey:appId:)` in Swift), on every launch. The setting isn't saved between launches. If you call it after initialization, the SDK logs a warning and still applies the setting.
+
+You can also enable this behavior with the `disable_automatic_deferred_deeplink` key in [`AppsFlyerLibConfig.plist`](https://dev.appsflyer.com/hc/docs/integrate-ios-sdk-7#configuring-the-sdk-with-appsflyerlibconfigplist).
+
+For the full flow, see [Deferred deep linking in manual mode](https://dev.appsflyer.com/hc/docs/dl_ios_unified_deep_linking#deferred-deep-linking-in-manual-mode).
+
+**Returns**  
+`void`.
+
+**Usage example**
+
+```swift Swift
+AppsFlyerLib.shared().disableAutomaticDeferredDeepLink()
+AppsFlyerLib.shared().deepLinkDelegate = self
+AppsFlyerLib.shared().initialize(devKey: "<YOUR_DEV_KEY>", appId: "<APPLE_APP_ID>")
+```
+```objc Objective-C
+[[AppsFlyerLib shared] disableAutomaticDeferredDeepLink];
+[AppsFlyerLib shared].deepLinkDelegate = self;
+[[AppsFlyerLib shared] initWithDevKey:@"<YOUR_DEV_KEY>" appleAppId:@"<APPLE_APP_ID>"];
+```
+
 ### enableFacebookDeferderedApplinks
 
 **Method signature**
@@ -924,6 +961,50 @@ To log location for geo-fencing. Does the same as code below.
 
 **Returns**  
 `void`.
+
+### performDeferredDeepLinking
+<span class="annotation-added">Added in v7.1.0</span>
+
+**Method signature**
+
+```objc
+- (void)performDeferredDeepLinking;
+```
+```swift
+AppsFlyerLib.shared().performDeferredDeepLinking()
+```
+
+**Description**  
+Sends the Deferred Deep Linking (DDL) request when the automatic request is turned off with [`disableAutomaticDeferredDeepLink`](#disableautomaticdeferreddeeplink). The result is delivered to [`didResolveDeepLink`](https://dev.appsflyer.com/hc/docs/deeplinkdelegate#didresolvedeeplink), the same as in automatic mode.
+
+The SDK sends the request only if all of the following are true. Otherwise the call does nothing and the SDK logs a warning:
+
+- The SDK is initialized.
+- `disableAutomaticDeferredDeepLink()` was called before initialization.
+- A `deepLinkDelegate` (or adapter listener) is set.
+- No direct deep link was handled before the call.
+- The request wasn't already sent in this process. A second call does nothing.
+- This is the first launch of the install. A call after `start()`, `logEvent` or `logAdRevenue` in the same process also counts.
+
+The method returns right away. The checks run asynchronously.
+
+For the full flow, see [Deferred deep linking in manual mode](https://dev.appsflyer.com/hc/docs/dl_ios_unified_deep_linking#deferred-deep-linking-in-manual-mode).
+
+**Returns**  
+`void`.
+
+**Usage example**
+
+```swift Swift
+// After the user responds to your consent screen
+AppsFlyerLib.shared().performDeferredDeepLinking()
+AppsFlyerLib.shared().start()
+```
+```objc Objective-C
+// After the user responds to your consent screen
+[[AppsFlyerLib shared] performDeferredDeepLinking];
+[[AppsFlyerLib shared] start];
+```
 
 ### performOnAppAttribution
 

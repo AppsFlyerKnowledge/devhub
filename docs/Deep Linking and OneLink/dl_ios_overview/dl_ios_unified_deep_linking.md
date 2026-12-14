@@ -274,9 +274,12 @@ fileprivate func walkToSceneWithParams(deepLinkObj: DeepLink) {
 ⇲ Github links: [Swift](https://github.com/AppsFlyerSDK/appsflyer-onelink-ios-sample-apps/blob/a96399329a369b30263ea4f8cc4558029ea603b3/swift/basic_app/basic_app/AppDelegate.swift#L126)
 ⇲ Github links: [Objective-C](https://github.com/AppsFlyerSDK/appsflyer-onelink-ios-sample-apps/blob/e8c2d63969a89989680032b8c3e00c361f26658e/obj-c/obj-c/AppDelegate.m#L102)
 
-### Deferred Deep Linking after network consent
+## Deferred deep linking in manual mode
 
-In some cases the application might require consent from the user in order to connect to the network, in a dialog similar to this one:
+<span class="annotation-added">Added in v7.1.0</span>
+
+By default, the SDK sends the deferred deep linking (DDL) request on its own, as soon as the deep link delegate is set and the SDK is initialized. That request includes device identifiers such as the IDFA and IDFV. If your app must collect user consent before that request is sent, for example in a network consent dialog like this one, use manual mode: the SDK holds the request until your app tells it to send.
+
 [block:image]
 {
   "images": [
@@ -293,8 +296,74 @@ In some cases the application might require consent from the user in order to co
 }
 [/block]
 
-In order to support deferred deep linking once the network consent is given we recommend:
-- Implement [eDDL](./dl_ios_ocds_ddl) to allow UDL to handle the deferred deep linking
+### Manual mode implementation
+
+1. Before `initWithDevKey:appleAppId:` (`initialize(devKey:appId:)` in Swift), call [`disableAutomaticDeferredDeepLink()`](https://dev.appsflyer.com/hc/docs/ios-sdk-reference-appsflyerlib#disableautomaticdeferreddeeplink). Do this on every launch, because the setting isn't saved between launches.
+2. Set the `deepLinkDelegate` and initialize the SDK as usual. Direct deep links (Universal Links and URI schemes) are still delivered immediately.
+3. When the app is ready, for example after the user responds to your consent screen, call [`performDeferredDeepLinking()`](https://dev.appsflyer.com/hc/docs/ios-sdk-reference-appsflyerlib#performdeferreddeeplinking). The result is delivered to `didResolveDeepLink`, the same as in automatic mode.
+
+If the user declines, don't call `performDeferredDeepLinking()`. The SDK sends no request and your app receives no callback.
+
+```swift Swift
+// application(_:didFinishLaunchingWithOptions:)
+AppsFlyerLib.shared().disableAutomaticDeferredDeepLink()
+AppsFlyerLib.shared().deepLinkDelegate = self
+AppsFlyerLib.shared().initialize(devKey: "<YOUR_DEV_KEY>", appId: "<APPLE_APP_ID>")
+
+// Later, after the user responds to your consent screen
+AppsFlyerLib.shared().performDeferredDeepLinking()
+AppsFlyerLib.shared().start()
+```
+```objc Objective-C
+// application:didFinishLaunchingWithOptions:
+[[AppsFlyerLib shared] disableAutomaticDeferredDeepLink];
+[AppsFlyerLib shared].deepLinkDelegate = self;
+[[AppsFlyerLib shared] initWithDevKey:@"<YOUR_DEV_KEY>" appleAppId:@"<APPLE_APP_ID>"];
+
+// Later, after the user responds to your consent screen
+[[AppsFlyerLib shared] performDeferredDeepLinking];
+[[AppsFlyerLib shared] start];
+```
+
+You can also turn off the automatic request without code, by adding the `disable_automatic_deferred_deeplink` key to [`AppsFlyerLibConfig.plist`](https://dev.appsflyer.com/hc/docs/integrate-ios-sdk-7#configuring-the-sdk-with-appsflyerlibconfigplist).
+
+> 📘 Calling after `start()`
+>
+> You can also call `performDeferredDeepLinking()` after `start()`, `logEvent` or `logAdRevenue`, in the same process as the first launch. In that case, the DDL request is sent after the launch request.
+
+### When the request is sent
+
+`performDeferredDeepLinking()` sends the DDL request only if all of the following are true. Otherwise the call does nothing and the SDK logs a warning that explains why.
+
+- The SDK is initialized.
+- `disableAutomaticDeferredDeepLink()` was called before initialization. Without it, the call does nothing and the automatic flow sends the request.
+- A `deepLinkDelegate` is set.
+- No direct deep link was handled before the call.
+- The request wasn't already sent in this process.
+- This is the first launch of the install.
+
+| Scenario | Result |
+|---|---|
+| Default (automatic) mode | No change. The SDK sends the request automatically. |
+| `performDeferredDeepLinking()` called without `disableAutomaticDeferredDeepLink()` | No request from the call; a warning is logged. The automatic flow sends the request. |
+| Called on the first launch, before or after `start()` | One DDL request. The callback is delivered as in automatic mode. |
+| Called on a later launch | No request; a warning is logged. |
+| Never called | No request and no callback. |
+| A direct deep link was handled before the call | The direct deep link is delivered. The call does nothing and a warning is logged. |
+| Called twice | One request. The second call logs a warning. |
+| No `deepLinkDelegate` set | No request; a warning is logged. |
+
+> 📘 Notes
+>
+> - The consent logic stays in your app. The SDK has no fallback timer: if your app never calls `performDeferredDeepLinking()`, the request is never sent.
+> - The request content and the `didResolveDeepLink` callback are the same as in automatic mode.
+> - The SDK sends at most one DDL request per process, and only on the first launch. An app that never calls `start()`, `logEvent` or `logAdRevenue` can send the request again on a later cold start, the same as in automatic mode.
+> - `handlePushNotification:` and `performOnAppAttributionWithURL:` don't cancel the DDL request. The deep link entry points `handleOpenURL`, `handleOpenUrl:options:`, `continueUserActivity:restorationHandler:` and `handleUniversalLink:` do.
+> - On macOS, `handleAppleEvent:withReplyEvent:` doesn't cancel the DDL request, so an app can receive both the direct and the deferred deep link.
+
+### Legacy OneLink links
+
+To support deferred deep linking for legacy OneLink links after the user gives consent, also implement [eDDL](./dl_ios_ocds_ddl) so that UDL handles the deferred deep linking.
 
 ## Testing deferred deep linking
 

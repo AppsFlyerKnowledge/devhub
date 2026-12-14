@@ -206,6 +206,83 @@ AppsFlyerLib.getInstance().subscribeForDeepLink(object : DeepLinkListener{
 
 ⇲ Github links: [Java](https://github.com/AppsFlyerSDK/appsflyer-onelink-android-sample-apps/blob/master/java/basic_app/app/src/main/java/com/appsflyer/onelink/appsflyeronelinkbasicapp/AppsflyerBasicApp.java#L31-L70)
 
+## Deferred deep linking in manual mode
+
+<span class="annotation-added">Added in v7.1.0</span>
+
+By default, the SDK sends the deferred deep linking (DDL) request on its own, on the first foreground after `init()`. That request includes device identifiers such as the Google Advertising ID (GAID) and OAID. If your app must collect user consent before that request is sent, use manual mode: the SDK holds the request until your app tells it to send.
+
+### Manual mode implementation
+
+1. Before `init()`, call [`disableAutomaticDeferredDeepLink()`](https://dev.appsflyer.com/hc/docs/android-sdk-reference-appsflyerlib#disableautomaticdeferreddeeplink). Do this on every launch, because the setting isn't saved between launches.
+2. Register your `DeepLinkListener` with `subscribeForDeepLink` and initialize the SDK as usual. Direct deep links (Android App Links and URI schemes) are still delivered immediately.
+3. When the app is ready, for example after the user responds to your consent screen, call [`performDeferredDeepLinking()`](https://dev.appsflyer.com/hc/docs/android-sdk-reference-appsflyerlib#performdeferreddeeplinking). The result is delivered to `onDeepLinking`, the same as in automatic mode.
+
+If the user declines, don't call `performDeferredDeepLinking()`. The SDK sends no request and your app receives no callback.
+
+```java Java
+// Application.onCreate()
+AppsFlyerLib.getInstance().disableAutomaticDeferredDeepLink();
+AppsFlyerLib.getInstance().subscribeForDeepLink(new DeepLinkListener() {
+    @Override
+    public void onDeepLinking(@NonNull DeepLinkResult deepLinkResult) {
+        // Handle the deep link as shown in the code example above
+    }
+});
+AppsFlyerLib.getInstance().init("<YOUR_DEV_KEY>", null, this);
+
+// Later, after the user responds to your consent screen
+AppsFlyerLib.getInstance().performDeferredDeepLinking();
+AppsFlyerLib.getInstance().start(this);
+```
+```kotlin Kotlin
+// Application.onCreate()
+AppsFlyerLib.getInstance().disableAutomaticDeferredDeepLink()
+AppsFlyerLib.getInstance().subscribeForDeepLink(object : DeepLinkListener {
+    override fun onDeepLinking(deepLinkResult: DeepLinkResult) {
+        // Handle the deep link as shown in the code example above
+    }
+})
+AppsFlyerLib.getInstance().init("<YOUR_DEV_KEY>", null, this)
+
+// Later, after the user responds to your consent screen
+AppsFlyerLib.getInstance().performDeferredDeepLinking()
+AppsFlyerLib.getInstance().start(this)
+```
+
+You can also turn off the automatic request without code, by adding `"disable_automatic_deferred_deeplink": true` to [`af_init_config.json`](https://dev.appsflyer.com/hc/docs/integrate-android-sdk-7#configuring-the-sdk-with-af_init_configjson).
+
+> 📘 Calling after `start()`
+>
+> You can also call `performDeferredDeepLinking()` after `start()`, in the same process as the first launch. In that case, the DDL request is sent after the launch request.
+
+### When the request is sent
+
+`performDeferredDeepLinking()` sends the DDL request only if all of the following are true. Otherwise the call does nothing and the SDK logs a warning that explains why.
+
+- `disableAutomaticDeferredDeepLink()` was called before `init()`. Without it, the call does nothing and the automatic flow sends the request.
+- This is the first launch of the install.
+- A `DeepLinkListener` is registered.
+- No direct deep link was handled before the call.
+- The request wasn't already sent. The SDK sends at most one DDL request per install.
+
+| Scenario | Result |
+|---|---|
+| Default (automatic) mode | No change. The SDK sends the request automatically. |
+| `performDeferredDeepLinking()` called without `disableAutomaticDeferredDeepLink()` | No request from the call; a warning is logged. The automatic flow sends the request. |
+| Called on the first launch, before or after `start()` | One DDL request. The callback is delivered as in automatic mode. |
+| Called on a later launch | No request; a warning is logged. |
+| Never called | No request and no callback. |
+| A direct deep link was handled before the call | The direct deep link is delivered. The call does nothing and a warning is logged. |
+| Called twice | One request. The second call logs a warning. |
+| No `DeepLinkListener` registered | No request; a warning is logged. |
+
+> 📘 Notes
+>
+> - The consent logic stays in your app. The SDK has no fallback timer: if your app never calls `performDeferredDeepLinking()`, the request is never sent.
+> - The request content and the `onDeepLinking` callback are the same as in automatic mode.
+> - `performDeepLinking(url)` doesn't cancel the DDL request.
+
 ## Testing deferred deep linking
 
 ### Prerequisites

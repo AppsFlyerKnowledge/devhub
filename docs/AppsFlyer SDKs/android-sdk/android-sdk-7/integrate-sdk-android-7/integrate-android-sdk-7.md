@@ -47,6 +47,7 @@ SDK V7 introduces a file-based initialization helper. If you place a file named 
 | `host` | object | `setHost` | `{ "prefix": "", "host": "af-sdk.net" }` |
 | `min_time_between_sessions` | number (int) | `setMinTimeBetweenSessions` | `1` |
 | `ddlTimeout` | number (int, ms) | `setDeepLinkTimeout` | `3000` |
+| `disable_automatic_deferred_deeplink` | boolean | [`disableAutomaticDeferredDeepLink`](https://dev.appsflyer.com/hc/docs/android-sdk-reference-appsflyerlib#disableautomaticdeferreddeeplink) | `true` |
 
 **Example: `src/main/assets/af_init_config.json`**
 
@@ -60,7 +61,8 @@ SDK V7 introduces a file-based initialization helper. If you place a file named 
     "host": "af-sdk.net"
   },
   "min_time_between_sessions": 1,
-  "ddlTimeout": 3000
+  "ddlTimeout": 3000,
+  "disable_automatic_deferred_deeplink": true
 }
 ```
 

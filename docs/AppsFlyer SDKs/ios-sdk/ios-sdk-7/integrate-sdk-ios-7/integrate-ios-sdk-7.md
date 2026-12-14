@@ -58,6 +58,7 @@ SDK V7 introduces an optional property list file for configuring SDK behavior wi
 | `min_time_between_sessions` | Integer (seconds) | `30` | `AppsFlyerLib.shared().minTimeBetweenSessions = 1` |
 | `host` | String | `""` | `AppsFlyerLib.shared().setHost("prefix", hostName: "host.com")` |
 | `prefix` | String | `""` | *(set together with `host`)* |
+| `disable_automatic_deferred_deeplink` | Boolean | `false` | [`AppsFlyerLib.shared().disableAutomaticDeferredDeepLink()`](https://dev.appsflyer.com/hc/docs/ios-sdk-reference-appsflyerlib#disableautomaticdeferreddeeplink) |
 
 **Example: `AppsFlyerLibConfig.plist`**
 
@@ -83,6 +84,8 @@ SDK V7 introduces an optional property list file for configuring SDK behavior wi
     <string></string>
     <key>prefix</key>
     <string></string>
+    <key>disable_automatic_deferred_deeplink</key>
+    <false/>
 </dict>
 </plist>
 ```
