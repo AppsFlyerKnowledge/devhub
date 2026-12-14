@@ -14,7 +14,7 @@ next:
 
 #### New Features
 
-- Added Manual Deferred Deep Linking, which lets the app decide when the SDK sends the Deferred Deep Linking request, using the `disableAutomaticDeferredDeepLink` and `performDeferredDeepLinking` APIs.
+- Added Manual Deferred Deep Linking, which lets the app decide when the SDK sends the Deferred Deep Linking request, using the `disableAutomaticDeferredDeepLink` and `performDeferredDeepLinking` APIs. See [Deferred deep linking in manual mode](https://dev.appsflyer.com/hc/docs/dl_android_unified_deep_linking#deferred-deep-linking-in-manual-mode).
 - Added the `AdapterListener` and `AdapterReporter` APIs (`registerAdapterListener` and `unregisterAdapterListener`) for plugin integrations, used by the Adobe and Segment SDK adapters released with this version.
 
 #### Bug Fixes
