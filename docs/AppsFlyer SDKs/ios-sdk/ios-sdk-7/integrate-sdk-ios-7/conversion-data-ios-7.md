@@ -148,4 +148,5 @@ Deferred deep linking (Legacy method)
 When the app is opened via deferred deep linking, [`onConversionDataSuccess`](doc:ios-sdk-reference-appsflyerlibdelegate#onconversiondatasuccess)'s payload returns deep linking data, as well as attribution data.
 
 - The recommended best practice is to implement deep linking with [Unified Deep Linking (UDL)](https://dev.appsflyer.com/hc/docs/dl_ios_unified_deep_linking)
+- To hold the deferred deep linking request until your app has user consent, see [Deferred deep linking in manual mode](https://dev.appsflyer.com/hc/docs/dl_ios_unified_deep_linking#deferred-deep-linking-in-manual-mode) (SDK v7.1.0 and above).
 - For existing clients and reference, here is our [legacy iOS deep linking guide](https://dev.appsflyer.com/hc/docs/dl_ios_gcd_legacy), using [`onConversionDataSuccess`](doc:ios-sdk-reference-appsflyerlibdelegate#onconversiondatasuccess).

@@ -199,6 +199,40 @@ Disable the collection of AppSet ID.
 
 
 
+### disableAutomaticDeferredDeepLink
+<span class="annotation-added">Added in v7.1.0</span>
+
+**Method signature**
+
+```java
+void disableAutomaticDeferredDeepLink()
+```
+
+**Description**  
+Stops the SDK from sending the Deferred Deep Linking (DDL) request automatically. Use it together with [`performDeferredDeepLinking`](#performdeferreddeeplinking) when the app must wait, for example for user consent, before the request is sent. Direct deep links are still delivered as usual.
+
+Call this method before `init()`, on every launch. The setting isn't saved between launches. If you call it after `init()`, the SDK logs a warning and still applies the setting.
+
+You can also enable this behavior with `"disable_automatic_deferred_deeplink": true` in [`af_init_config.json`](https://dev.appsflyer.com/hc/docs/integrate-android-sdk-7#configuring-the-sdk-with-af_init_configjson).
+
+For the full flow, see [Deferred deep linking in manual mode](https://dev.appsflyer.com/hc/docs/dl_android_unified_deep_linking#deferred-deep-linking-in-manual-mode).
+
+**Returns**  
+`void`
+
+**Usage example**
+
+```java Java
+AppsFlyerLib.getInstance().disableAutomaticDeferredDeepLink();
+AppsFlyerLib.getInstance().subscribeForDeepLink(deepLinkListener);
+AppsFlyerLib.getInstance().init("<YOUR_DEV_KEY>", null, this);
+```
+```kotlin Kotlin
+AppsFlyerLib.getInstance().disableAutomaticDeferredDeepLink()
+AppsFlyerLib.getInstance().subscribeForDeepLink(deepLinkListener)
+AppsFlyerLib.getInstance().init("<YOUR_DEV_KEY>", null, this)
+```
+
 ### enableFacebookDeferredApplinks
 
 **Method signature**
@@ -719,6 +753,48 @@ For Cocos2dx platform only
 `void`
 
 **Usage example**
+
+### performDeferredDeepLinking
+<span class="annotation-added">Added in v7.1.0</span>
+
+**Method signature**
+
+```java
+void performDeferredDeepLinking()
+```
+
+**Description**  
+Sends the Deferred Deep Linking (DDL) request when the automatic request is turned off with [`disableAutomaticDeferredDeepLink`](#disableautomaticdeferreddeeplink). The result is delivered to [`onDeepLinking`](https://dev.appsflyer.com/hc/docs/deeplinklistener#ondeeplinking), the same as in automatic mode.
+
+The SDK sends the request only if all of the following are true. Otherwise the call does nothing and the SDK logs a warning:
+
+- `disableAutomaticDeferredDeepLink()` was called before `init()`.
+- This is the first launch of the install. A call after `start()` in the same process also counts.
+- A `DeepLinkListener` is registered with `subscribeForDeepLink`.
+- No direct deep link was handled before the call.
+- The request wasn't already sent. The SDK sends at most one DDL request per install, so a second call does nothing.
+
+Calling this method before `init()` logs an error and sends nothing.
+
+The method returns right away. The checks run asynchronously.
+
+For the full flow, see [Deferred deep linking in manual mode](https://dev.appsflyer.com/hc/docs/dl_android_unified_deep_linking#deferred-deep-linking-in-manual-mode).
+
+**Returns**  
+`void`
+
+**Usage example**
+
+```java Java
+// After the user responds to your consent screen
+AppsFlyerLib.getInstance().performDeferredDeepLinking();
+AppsFlyerLib.getInstance().start(this);
+```
+```kotlin Kotlin
+// After the user responds to your consent screen
+AppsFlyerLib.getInstance().performDeferredDeepLinking()
+AppsFlyerLib.getInstance().start(this)
+```
 
 ### performOnAppAttribution
 
