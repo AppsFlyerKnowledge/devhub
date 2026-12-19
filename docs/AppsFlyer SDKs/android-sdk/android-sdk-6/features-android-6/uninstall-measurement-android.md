@@ -23,7 +23,7 @@ This document covers integration of uninstall measurement for the following scen
 
 The latest FCM client version can be found [here](https://firebase.google.com/docs/cloud-messaging/android/client).
 
-**Note:** Apps that use firebase-messaging 25.1.0 or above need a different implementation. Firebase registers these apps with a Firebase installation ID (FID) instead of the FCM registration token, and AppsFlyer uninstall measurement supports the FID in the same way as the FCM token. You can't use the SDK's built-in FirebaseMessagingServiceListener in these versions. Instead, override onRegistered() in your own FirebaseMessagingService and call updateServerUninstallToken(). See [Apps using Firebase Messaging 25.1.0 or above](https://dev.appsflyer.com/hc/v0.1_MKSD-392/docs/uninstall-measurement-android-7#apps-using-firebase-messaging-2510-or-above).
+**Note:** Apps that use firebase-messaging 25.1.0 or above need a different implementation. Firebase registers these apps with a Firebase installation ID (FID) instead of the FCM registration token, and AppsFlyer uninstall measurement supports the FID in the same way as the FCM token. You can't use the SDK's built-in FirebaseMessagingServiceListener in these versions. Instead, override `onRegistered()` in your own FirebaseMessagingService and call `updateServerUninstallToken()`. See [Apps using Firebase Messaging 25.1.0 or above](https://dev.appsflyer.com/hc/v0.1_MKSD-392/docs/uninstall-measurement-android-7#apps-using-firebase-messaging-2510-or-above).
 
 ### Apps using FCM
 
