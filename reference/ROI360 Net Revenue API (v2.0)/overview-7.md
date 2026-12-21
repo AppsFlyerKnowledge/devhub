@@ -18,7 +18,7 @@ ROI360 applies the following default store commissions:
 
 | Platform | Region                 | IAP (one-time purchases) | Subscriptions, months 1–12 | Subscriptions, month 13+ |
 | :------- | :--------------------- | :----------------------- | :------------------------- | :----------------------- |
-| iOS      | Japan and EU countries | 26%                      | 26%                        | 15%                      |
+| iOS      | Brazil, Japan, Taiwan and EU countries | 26%                      | 26%                        | 15%                      |
 | iOS      | China mainland (CN)    | 25%                      | 25%                        | 12%                      |
 | iOS      | Rest of the world      | 30%                      | 30%                        | 15%                      |
 | Android  | All regions            | 30%                      | 15%                        | 15%                      |
